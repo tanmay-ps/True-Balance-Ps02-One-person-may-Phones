@@ -1,0 +1,3 @@
+# Generator-only dependencies (kept separate from detector/requirements.txt)
+indic-faker==0.3.0
+Faker==40.69.0
