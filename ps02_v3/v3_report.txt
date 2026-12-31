@@ -1,0 +1,438 @@
+PS-02 V3 REPORT
+lightgbm 4.7.0 (real); V2 folder and ps02_v2.zip unchanged
+
+######## SIDE BY SIDE
+| Metric (diffused unless noted) | V2 | V3 |
+|---|---|---|
+| Seed-42 ROC-AUC / PR-AUC | 0.9964 / 0.9778 | 0.9962 / 0.9764 |
+| Recall / precision / F1 | 96.21% / 92.45% / 0.9429 | 94.31% / 94.05% / 0.9418 |
+| FPR (false positives) | 0.63% (29) | 0.48% (22) |
+| First applicants / later | 69/80, 286/289 | 65/80, 283/289 |
+| Causal-only recall / FPR | 75.61% / 0.82% | 74.25% / 0.56% |
+| PS-style score | 97.2 | 97.2 |
+| Busy-branch FP / family-phone FP | 14/153, 4/80 | 14/153, 1/80 |
+| ER-merged twins flagged | 0/11 | 0/11 |
+| F06 caught (rings) | 18/25 (4/4) | 15/25 (4/4) |
+| Ring F1 backfill / strict | 0.9454 / 0.9454 | 0.9426 / 0.9312 |
+| Pure rings / clean rows in a ring | 95.2% / 0.17% | 95.2% / 0.17% |
+| Mean LOFO recall F01-F15 | 0.766 | 0.821 |
+| LOFO F02 | 0.705 | 0.057 |
+| LOFO F05 | 0.105 | 0.876 |
+| LOFO F06 | 0.048 | 0.362 |
+| LOFO F13 | 1.000 | 0.867 |
+| LOFO F14 | 0.010 | 0.829 |
+| LOFO F15 | 0.750 | 0.988 |
+| Worst honest-flagged, 6 unseen batches | 1.14% | 0.89% |
+| V2+outliers 301 / 302: PS score | 46.3 / 45.4 | 93.8 / 95.1 |
+| V2+outliers 301 / 302: honest flagged | 7.61% / 6.83% FAIL | 0.83% / 0.71% PASS |
+| Malformed-input crashes (25-case suite here) | 19 | 0 |
+| Cold start, 5,000 rows, worst of 3 | 1.20 s (earlier run) | 1.13 s |
+
+######## DECISIONS
+## Scale decision
+HONEST_SHARED_PHONE_SCALE = 0.5 is the shipped default. Against 1.0, leave-one-family-out F13
+rose from 0.114 to 0.867 and the F01-F15 mean from 0.772 to 0.821; F05 and F14 were unchanged,
+F06 moved 0.381 -> 0.362, and V2+outliers stayed under 2% (0.83% / 0.71% against 0.77% / 0.81%).
+Cost: seed-42 F06 drops from 20/25 to 15/25 and recall from 0.959 to 0.943.
+The choice rests on LOFO and the stress sets, not seed 42. To switch back:
+`python src/train.py --scale 1.0`.
+
+## 10% ring-label backstop
+No friend code was available, so this is a new, conservative rule (src/ring_clustering.py).
+Backfill mode only. An unlabelled row scoring at least tau/2, with the same PIN, branch and
+amount as a member of a zero-hardware burst ring and inside its 6 hours, joins that ring.
+It never creates a ring, adds at most 1% of the batch (far below 10%), and leaves strict mode
+alone. On seed 42 it added 2 rows, both real F06 fraud.
+
+## Cross-PIN grouping
+Flagged rows with no shared ID are also linked across PINs when they share the first 3 PIN
+digits, amount and channel within 10 minutes; bursts still never exceed 6 hours.
+
+## Input repair (run.py)
+Missing columns are added blank. Duplicate or blank application_id is suffixed internally only;
+output keeps the supplied values and order. Unreadable ts is placed after the last good ts, one
+day apart, so it cannot create a burst or influence earlier rows. NaN, infinite, negative or
+huge amounts become 0. UTF-8, BOM, UTF-16 and cp1252 are read; broken quoting and extra fields
+are tolerated. Every repair prints a warning (the app lists them in its summary).
+A file with none of the expected columns is still scored, so read the warnings.
+
+######## LIMITS
+## Honest limits
+* On the plain seed-42 holdout V3 is not better than V2: recall, first-applicant recall, F06 and strict ring F1 are lower. Its gains are fewer false positives and robustness to shared-phone and crowd traffic.
+* F02 (device farm) collapses when left out of training (0.705 -> 0.057): the honest shared-phone examples teach that a shared device is harmless. It is caught 25/25 when trained on.
+* The V2+outliers sets reuse the training augmentation recipe with wider ranges and new seeds. They are not an independent generator, so read 0.8% as optimistic.
+* LOFO for F05, F06 and F14 is not fully unseen in V3: the zero-hardware augmentation contains similar bursts. V2 and V3 LOFO also use different training data.
+* Diffusion reads later applications. It is not available at disbursal time; use `--causal-only` for that (first-applicant recall is then 0/80).
+* All data is synthetic. No independent-generator, 9-family or old-outlier CSVs, and no friend V3 files, were in the workspace.
+* The malformed suite here is this project's own; V2 failed 19 of it (another 25-case list gave 3).
+* Windows commands below were not run on Windows.
+
+######## FROZEN ER (eval_er.py)
+
+========================================================================
+1. DATASET SUMMARY (seed=42)
+========================================================================
+  total rows: 5000
+  fraud rows: 369 (7.38%)
+
+  attack family                        rows  rings     sizes
+  F01_shared_payout_funnel               25      4       5-8
+  F02_device_farm_id_tweaks              25      5       4-6
+  F03_recycled_burner_sim                25      5       4-6
+  F04_identifier_rotation_chain          24      6       4-4
+  F05_coordinated_script_burst           25      3      6-10
+  F06_agent_straw_borrowers              25      4       4-8
+  F07_slow_drip_sleeper                  25      7       3-5
+  F08_pure_identity_reuse                25      6       3-6
+  F09_cross_channel_mesh                 25      5       4-7
+  F10_small_tight_pair                   24     12       2-2
+  F11_first_party_stacking               25      5       4-6
+  F12_test_and_drain                     25      5       4-6
+  F13_geo_teleport_device                25      6       3-5
+  F14_nocturnal_emulator_sweep           25      4       4-8
+  F15_hub_spoke_broker                   21      3       7-7
+
+  hard-negative group                  rows
+  honest_repeat_borrower                189
+  family_shared_phone                    80
+  busy_daytime_branch                   153
+  recycled_sim                           60
+  honest_commuter                        80
+
+========================================================================
+2. PERSON RESOLUTION ACCURACY
+========================================================================
+  pairs: true=347 predicted=336 correct=325
+  pairwise precision=0.9673 recall=0.9366 F1=0.9517
+  exact cluster match, all persons:          4749/4777 = 0.9941
+  exact cluster match, persons with 2+ rows: 140/146 = 0.9589
+  Tier A (anchor-free exact reuse) recall=191/191=1.0000 precision=191/191=1.0000
+  Tier B (typos / disguises)       recall=134/156=0.8590 precision=134/145=0.9241
+  missed true pairs: 22 (2 share no device/SIM/account directly)
+
+  family-phone false-merge rate: 11/40 = 27.50%
+  twin (same DOB) false-merge rate: 11/26 = 42.31%
+    anil/anila                 5/5 merged
+    ankit/ankita               2/2 merged
+    karan/kiran                2/2 merged
+    neha/sneha                 0/5 merged
+    priya/riya                 0/5 merged
+    rajesh/ramesh              2/2 merged
+    rani/ravi                  0/5 merged
+    relatives, different DOB   0/14 merged
+
+  every predicted cluster that mixes true persons:
+    P00283: Ankit Shukla (20-04-1992, family_shared_phone) | Ankita Shukla (20-04-1992, family_shared_phone)
+    P00361: Rajesh Singh (13-06-2001, family_shared_phone) | Ramesh Singh (13-06-2001, family_shared_phone)
+    P00938: Anila Chatterjee (09-12-1987, family_shared_phone) | Anil Chatterjee (09-12-1987, family_shared_phone)
+    P01075: Anila Menon (02-03-1976, family_shared_phone) | Anil Menon (02-03-1976, family_shared_phone)
+    P01125: Rajesh Verma (13-04-2003, family_shared_phone) | Ramesh Verma (13-04-2003, family_shared_phone)
+    P02117: Anil Deshmukh (26-04-1984, family_shared_phone) | Anila Deshmukh (26-04-1984, family_shared_phone)
+    P02643: Kiran Chauhan (24-05-1973, family_shared_phone) | Karan Chauhan (24-05-1973, family_shared_phone)
+    P02756: Karan Shetty (14-12-2005, family_shared_phone) | Kiran Shetty (14-12-2005, family_shared_phone)
+    P03811: Anila Gill (19-06-1972, family_shared_phone) | Anil Gill (19-06-1972, family_shared_phone)
+    P03926: Ankit Raman (29-11-1997, family_shared_phone) | Ankita Raman (29-11-1997, family_shared_phone)
+    P04014: Anila Pandey (03-03-1995, family_shared_phone) | Anil Pandey (03-03-1995, family_shared_phone)
+
+========================================================================
+3. SIM 90-DAY SPLIT ACCURACY
+========================================================================
+  > 90-day recycled splits: true=30 tp=30 fp=0 fn=0
+  split precision=1.0000 recall=1.0000
+  non-split reuse pairs retained: 254/254
+  sleeper-ring SIM links retained: 18/18
+  note: synthetic recycled SIMs are clean strangers; real telecom data is not.
+
+========================================================================
+4. HARD GUARANTEE CHECKS
+========================================================================
+  [PASS] Neha/Sneha on family phone stay apart
+  [PASS] Priya/Riya on family phone stay apart
+  [PASS] Ravi/Rani on family phone stay apart
+  [PASS] Neha/Sneha sharing an account merge
+  [PASS] Saurabh/Sourabh anchored merge
+  [PASS] Amit/Aimt transposition merge
+  [PASS] Verma/Varma anchored merge
+  [PASS] Priya Kumari vs Priya Kumari Sharma (anchored only)
+  [PASS] Km. Priya Devi is not split into initials
+  [PASS] SK Sharma is initial-only and joins anchored full name
+  [PASS] Nair K. reordered and joins anchored full name
+  [PASS] Ramesh -> R. Kalita -> Ravi does not chain
+  [PASS] Initial with two candidate clusters stays apart
+  [PASS] Initial-only cluster needs shared account
+  [PASS] Dec 31 <-> Jan 1 DOB merge
+  [PASS] YYYY-01-01 blocked from Tier A, allowed anchored
+  [PASS] Tier A exact anchor-free merge
+  [PASS] Month/day swapped DOB anchored merge
+  [PASS] Md./Mohd. expansion
+  [PASS] Middle-name gate
+  [PASS] Two-token reversal
+  [PASS] ISO and DD-MM-YYYY DOBs parse identically
+  [PASS] Blank IDs never anchor
+  [PASS] SIM > 90 days with nothing shared splits
+  [PASS] SIM > 90 days with shared device is retained
+  [PASS] SIM exactly 90 days is retained
+  [PASS] SIM retention checks the whole session
+  [PASS] Session 15/30 bounds and sliding windows
+  [PASS] KNOWN LIMIT: Anil/Anila twins merge under Tier B (per V4)
+  unit edge cases: 29 passed, 0 failed
+
+  [PASS] applications.csv has exactly the 11 columns in order
+  [PASS] field formats match starter kit
+  [PASS] amounts within 1000..50000
+  [PASS] raw CSV order is not sorted by ts
+  [PASS] all 15 families present
+  [PASS] all 5 hard-negative groups present
+  [PASS] input columns preserved, 11 ER columns appended
+  [PASS] velocity counts equal brute-force recount (all rows)
+  [PASS] shuffle determinism (3 shuffles, 11 ER columns identical)
+  [PASS] causal prefix invariance (first 2500 rows)
+  [PASS] runtime 0.347s for 5000 rows (limit 2.0s)
+
+RESULT: ALL HARD CHECKS PASSED
+
+######## PRIMARY TRAINING + LOFO (scale 0.5, shipped)
+
+============================================================================
+TRAINING  lightgbm 4.7.0  HONEST_SHARED_PHONE_SCALE=0.50
+============================================================================
+  10 augmented batches, 53292 rows, fraud 7.49%
+  OOF recall@0.8% FPR: LightGBM alone 0.9331, best 0.9341 at w=[lgb 0.90, ecod 0.07, iso 0.03]
+  OOF diffused  recall=0.9341 precision=0.9044 FPR=0.80% tau=0.211124
+  OOF causal    recall=0.7619 precision=0.8853 FPR=0.80% tau=0.188810
+
+============================================================================
+LEAVE-ONE-FAMILY-OUT (fit 101-105, evaluate 106-110, diffused)
+============================================================================
+  F01_shared_payout_funnel         1.0000 (105/105) honest flagged 0.75%
+  F02_device_farm_id_tweaks        0.0571 (6/105) honest flagged 0.77%
+  F03_recycled_burner_sim          1.0000 (99/99) honest flagged 0.72%
+  F04_identifier_rotation_chain    0.7600 (76/100) honest flagged 0.80%
+  F05_coordinated_script_burst     0.8762 (92/105) honest flagged 0.78%
+  F06_agent_straw_borrowers        0.3619 (38/105) honest flagged 0.77%
+  F07_slow_drip_sleeper            1.0000 (105/105) honest flagged 0.76%
+  F08_pure_identity_reuse          1.0000 (105/105) honest flagged 0.68%
+  F09_cross_channel_mesh           0.9810 (103/105) honest flagged 0.72%
+  F10_small_tight_pair             0.6078 (62/102) honest flagged 0.80%
+  F11_first_party_stacking         0.9896 (95/96) honest flagged 0.80%
+  F12_test_and_drain               1.0000 (105/105) honest flagged 0.67%
+  F13_geo_teleport_device          0.8667 (91/105) honest flagged 0.80%
+  F14_nocturnal_emulator_sweep     0.8286 (87/105) honest flagged 0.74%
+  F15_hub_spoke_broker             0.9881 (83/84) honest flagged 0.76%
+  Z_zero_hardware_burst            0.5814 (150/258) honest flagged 0.63%
+  mean LOFO recall F01-F15: 0.8211
+  total 140s
+
+######## HOLDOUT, UNSEEN, STRESS (V3 shipped and V2)
+
+----------------------------------------------------------------------------
+SEED-42 HOLDOUT : V3
+ diffused tau=0.211124 ROC-AUC=0.9962 PR-AUC=0.9764 recall=0.9431 precision=0.9405 F1=0.9418
+   FPR=0.48% (22 FP)  first applicants 65/80  later 283/289  PS=97.2
+   rings backfill P=0.9944 R=0.8959 F1=0.9426 true=80 pred=84 det>=1 100.0% det>=50% 100.0% pure=95.2% clean-in-ring=0.17%
+   rings strict   P=0.9957 R=0.8745 F1=0.9312 true=80 pred=83 det>=1 100.0% det>=50% 98.8% pure=96.4% clean-in-ring=0.13%
+ causal tau=0.188810 ROC-AUC=0.9137 PR-AUC=0.8202 recall=0.7425 precision=0.9133 F1=0.8191
+   FPR=0.56% (26 FP)  first applicants 0/80  later 274/289  PS=86.2
+   rings backfill P=0.9903 R=0.8959 F1=0.9407 true=80 pred=87 det>=1 100.0% det>=50% 100.0% pure=92.0% clean-in-ring=0.30%
+   rings strict   P=0.9890 R=0.5646 F1=0.7188 true=80 pred=73 det>=1 85.0% det>=50% 83.8% pure=93.2% clean-in-ring=0.22%
+  hard negatives flagged: honest_repeat_borrower 0/189, family_shared_phone 1/80, busy_daytime_branch 14/153, recycled_sim 0/60, honest_commuter 0/80
+  ER-merged twin pairs flagged: 0/11   backstop-added ring rows: 2
+  family                             caught  rings
+  F01_shared_payout_funnel            25/25    4/4
+  F02_device_farm_id_tweaks           25/25    5/5
+  F03_recycled_burner_sim             25/25    5/5
+  F04_identifier_rotation_chain       20/24    6/6
+  F05_coordinated_script_burst        22/25    3/3
+  F06_agent_straw_borrowers           15/25    4/4   <--
+  F07_slow_drip_sleeper               25/25    7/7
+  F08_pure_identity_reuse             25/25    6/6
+  F09_cross_channel_mesh              25/25    5/5
+  F10_small_tight_pair                24/24  12/12
+  F11_first_party_stacking            25/25    5/5
+  F12_test_and_drain                  25/25    5/5
+  F13_geo_teleport_device             25/25    6/6
+  F14_nocturnal_emulator_sweep        21/25    4/4
+  F15_hub_spoke_broker                21/21    3/3
+
+----------------------------------------------------------------------------
+SEED-42 HOLDOUT : V2
+ diffused tau=0.123350 ROC-AUC=0.9964 PR-AUC=0.9778 recall=0.9621 precision=0.9245 F1=0.9429
+   FPR=0.63% (29 FP)  first applicants 69/80  later 286/289  PS=97.2
+   rings backfill P=0.9945 R=0.9009 F1=0.9454 true=80 pred=84 det>=1 100.0% det>=50% 100.0% pure=95.2% clean-in-ring=0.17%
+   rings strict   P=0.9945 R=0.9009 F1=0.9454 true=80 pred=84 det>=1 100.0% det>=50% 100.0% pure=95.2% clean-in-ring=0.17%
+ causal tau=0.113680 ROC-AUC=0.9169 PR-AUC=0.8235 recall=0.7561 precision=0.8801 F1=0.8134
+   FPR=0.82% (38 FP)  first applicants 0/80  later 279/289  PS=86.1
+   rings backfill P=0.9890 R=0.9009 F1=0.9429 true=80 pred=88 det>=1 100.0% det>=50% 100.0% pure=90.9% clean-in-ring=0.35%
+  hard negatives flagged: honest_repeat_borrower 1/189, family_shared_phone 4/80, busy_daytime_branch 14/153, recycled_sim 0/60, honest_commuter 0/80
+  family                             caught  rings
+  F01_shared_payout_funnel            25/25    4/4
+  F02_device_farm_id_tweaks           25/25    5/5
+  F03_recycled_burner_sim             25/25    5/5
+  F04_identifier_rotation_chain       24/24    6/6
+  F05_coordinated_script_burst        22/25    3/3
+  F06_agent_straw_borrowers           18/25    4/4   <--
+  F07_slow_drip_sleeper               25/25    7/7
+  F08_pure_identity_reuse             25/25    6/6
+  F09_cross_channel_mesh              25/25    5/5
+  F10_small_tight_pair                24/24  12/12
+  F11_first_party_stacking            25/25    5/5
+  F12_test_and_drain                  25/25    5/5
+  F13_geo_teleport_device             25/25    6/6
+  F14_nocturnal_emulator_sweep        21/25    4/4
+  F15_hub_spoke_broker                21/21    3/3
+
+----------------------------------------------------------------------------
+UNSEEN AND STRESS SETS (diffused, backfill; not used for tuning)
+  V3 seed 201 default      PS= 94.8 honest=0.89% [PASS] recall=0.9593 precision=0.8962 ringF1=0.9487
+  V2 seed 201 default      PS= 94.3 honest=1.14% [PASS] recall=0.9648 precision=0.8704 ringF1=0.9409
+  V3 seed 202 default      PS= 96.3 honest=0.56% [PASS] recall=0.9508 precision=0.9305 ringF1=0.9573
+  V2 seed 202 default      PS= 94.8 honest=0.82% [PASS] recall=0.9563 precision=0.9021 ringF1=0.9401
+  V3 seed 203 default      PS= 97.0 honest=0.76% [PASS] recall=0.9539 precision=0.9096 ringF1=0.9458
+  V2 seed 203 default      PS= 96.6 honest=0.63% [PASS] recall=0.9621 precision=0.9245 ringF1=0.9421
+  V3 seed 201 randomized   PS= 96.3 honest=0.43% [PASS] recall=0.9645 precision=0.8859 ringF1=0.9514
+  V2 seed 201 randomized   PS= 94.9 honest=0.72% [PASS] recall=0.9645 precision=0.8232 ringF1=0.9487
+  V3 seed 202 randomized   PS= 97.0 honest=0.72% [PASS] recall=0.9544 precision=0.9234 ringF1=0.9460
+  V2 seed 202 randomized   PS= 96.4 honest=0.76% [PASS] recall=0.9568 precision=0.9194 ringF1=0.9415
+  V3 seed 203 randomized   PS= 94.4 honest=0.70% [PASS] recall=0.9527 precision=0.8256 ringF1=0.9412
+  V2 seed 203 randomized   PS= 94.1 honest=0.70% [PASS] recall=0.9645 precision=0.8274 ringF1=0.9342
+  V3 seed 301 default      PS= 96.5 honest=0.67% [PASS] recall=0.9508 precision=0.9182 ringF1=0.9528
+  V2 seed 301 default      PS= 95.6 honest=0.78% [PASS] recall=0.9590 precision=0.9070 ringF1=0.9497
+  V3 seed 302 default      PS= 95.8 honest=0.65% [PASS] recall=0.9508 precision=0.9206 ringF1=0.9495
+  V2 seed 302 default      PS= 94.9 honest=0.73% [PASS] recall=0.9563 precision=0.9115 ringF1=0.9446
+  V3 V2+outliers 301       PS= 93.8 honest=0.83% [PASS] recall=0.9330 precision=0.9058 ringF1=0.9313
+      flagged honest: blank_device 0/52, cafe_phone 0/150, family_phone 11/75, scheme_day 2/175
+  V2 V2+outliers 301       PS= 46.3 honest=7.61% [FAIL] recall=0.9261 precision=0.5089 ringF1=0.1095
+      flagged honest: blank_device 5/52, cafe_phone 149/150, family_phone 71/75, scheme_day 125/175
+  V3 V2+outliers 302       PS= 95.1 honest=0.71% [PASS] recall=0.9395 precision=0.9182 ringF1=0.9453
+      flagged honest: blank_device 0/53, cafe_phone 0/150, family_phone 5/77, scheme_day 4/150
+  V2 V2+outliers 302       PS= 45.4 honest=6.83% [FAIL] recall=0.9326 precision=0.5368 ringF1=0.1116
+      flagged honest: blank_device 6/53, cafe_phone 149/150, family_phone 77/77, scheme_day 81/150
+  V3 worst honest-flagged over the 6 unseen batches: 0.89%
+  V2 worst honest-flagged over the 6 unseen batches: 1.14%
+
+######## SCALE 1.0 TRAINING + LOFO (scratch)
+
+============================================================================
+TRAINING  lightgbm 4.7.0  HONEST_SHARED_PHONE_SCALE=1.00
+============================================================================
+  10 augmented batches, 54692 rows, fraud 7.29%
+  OOF recall@0.8% FPR: LightGBM alone 0.9280, best 0.9280 at w=[lgb 1.00, ecod 0.00, iso 0.00]
+  OOF diffused  recall=0.9280 precision=0.9014 FPR=0.80% tau=0.211683
+  OOF causal    recall=0.7553 precision=0.8815 FPR=0.80% tau=0.199845
+
+============================================================================
+LEAVE-ONE-FAMILY-OUT (fit 101-105, evaluate 106-110, diffused)
+============================================================================
+  F01_shared_payout_funnel         1.0000 (105/105) honest flagged 1.21%
+  F02_device_farm_id_tweaks        0.0286 (3/105) honest flagged 1.05%
+  F03_recycled_burner_sim          1.0000 (99/99) honest flagged 1.06%
+  F04_identifier_rotation_chain    0.7600 (76/100) honest flagged 1.09%
+  F05_coordinated_script_burst     0.8762 (92/105) honest flagged 1.09%
+  F06_agent_straw_borrowers        0.3810 (40/105) honest flagged 1.19%
+  F07_slow_drip_sleeper            1.0000 (105/105) honest flagged 1.13%
+  F08_pure_identity_reuse          1.0000 (105/105) honest flagged 1.24%
+  F09_cross_channel_mesh           1.0000 (105/105) honest flagged 1.01%
+  F10_small_tight_pair             0.5980 (61/102) honest flagged 1.01%
+  F11_first_party_stacking         1.0000 (96/96) honest flagged 1.11%
+  F12_test_and_drain               1.0000 (105/105) honest flagged 1.08%
+  F13_geo_teleport_device          0.1143 (12/105) honest flagged 0.95%
+  F14_nocturnal_emulator_sweep     0.8286 (87/105) honest flagged 1.03%
+  F15_hub_spoke_broker             1.0000 (84/84) honest flagged 1.18%
+  Z_zero_hardware_burst            0.5769 (150/260) honest flagged 0.85%
+  mean LOFO recall F01-F15: 0.7724
+  total 144s
+
+######## SCALE 1.0 EVALUATION (scratch)
+
+----------------------------------------------------------------------------
+SEED-42 HOLDOUT : V3
+ diffused tau=0.211683 ROC-AUC=0.9964 PR-AUC=0.9795 recall=0.9593 precision=0.9219 F1=0.9402
+   FPR=0.65% (30 FP)  first applicants 66/80  later 288/289  PS=96.5
+   rings backfill P=0.9905 R=0.9122 F1=0.9497 true=80 pred=87 det>=1 100.0% det>=50% 100.0% pure=92.0% clean-in-ring=0.30%
+   rings strict   P=0.9917 R=0.9009 F1=0.9441 true=80 pred=86 det>=1 100.0% det>=50% 100.0% pure=93.0% clean-in-ring=0.26%
+ causal tau=0.199845 ROC-AUC=0.9241 PR-AUC=0.8251 recall=0.7561 precision=0.9000 F1=0.8218
+   FPR=0.67% (31 FP)  first applicants 0/80  later 279/289  PS=86.2
+   rings backfill P=0.9905 R=0.9122 F1=0.9497 true=80 pred=87 det>=1 100.0% det>=50% 100.0% pure=92.0% clean-in-ring=0.30%
+   rings strict   P=0.9873 R=0.5872 F1=0.7364 true=80 pred=74 det>=1 85.0% det>=50% 85.0% pure=91.9% clean-in-ring=0.26%
+  hard negatives flagged: honest_repeat_borrower 0/189, family_shared_phone 1/80, busy_daytime_branch 20/153, recycled_sim 0/60, honest_commuter 0/80
+  ER-merged twin pairs flagged: 0/11   backstop-added ring rows: 0
+  family                             caught  rings
+  F01_shared_payout_funnel            25/25    4/4
+  F02_device_farm_id_tweaks           25/25    5/5
+  F03_recycled_burner_sim             25/25    5/5
+  F04_identifier_rotation_chain       21/24    6/6
+  F05_coordinated_script_burst        22/25    3/3
+  F06_agent_straw_borrowers           20/25    4/4   <--
+  F07_slow_drip_sleeper               25/25    7/7
+  F08_pure_identity_reuse             25/25    6/6
+  F09_cross_channel_mesh              25/25    5/5
+  F10_small_tight_pair                24/24  12/12
+  F11_first_party_stacking            25/25    5/5
+  F12_test_and_drain                  25/25    5/5
+  F13_geo_teleport_device             25/25    6/6
+  F14_nocturnal_emulator_sweep        21/25    4/4
+  F15_hub_spoke_broker                21/21    3/3
+
+----------------------------------------------------------------------------
+UNSEEN AND STRESS SETS (diffused, backfill; not used for tuning)
+  V3 V2+outliers 301       PS= 94.8 honest=0.77% [PASS] recall=0.9446 precision=0.9129 ringF1=0.9478
+      flagged honest: blank_device 0/52, cafe_phone 0/150, family_phone 7/75, scheme_day 0/175
+  V3 V2+outliers 302       PS= 94.8 honest=0.81% [PASS] recall=0.9372 precision=0.9077 ringF1=0.9452
+      flagged honest: blank_device 0/53, cafe_phone 0/150, family_phone 6/77, scheme_day 4/150
+
+######## CLI VERIFY
+rows=5000 flagged=370 rings=84 mode=backfill tau=0.211124 time=0.86s (excluding imports)
+wrote data/scores.csv
+  [PASS] causal prefix invariance on X1 (first 2500 rows, 55 columns)
+  [PASS] causal prefix invariance on X2 (first 2500 rows, 61 columns)
+  [PASS] shuffle determinism: fraud_score and ring_id (3 shuffles, strict)
+  [PASS] shuffle determinism: fraud_score and ring_id (3 shuffles, backfill, default)
+  [PASS] end-to-end runtime, 5000 rows: worst 1.13s of 3 cold processes (best 1.12s, limit 2.5s)
+  [PASS] amount with commas and currency symbols
+  [PASS] DD/MM/YYYY dob
+  [PASS] timezone-aware ts converted to Asia/Kolkata (+05:30 and Z inputs)
+  [PASS] 2,000 placeholder IDs: fast, same as blank, under 2% flagged (2000 rows in 0.23s, flagged=0, rows with ring_id=0)
+  [PASS] 0-row input (header-only file and empty file)
+  [PASS] burst clusters bounded to 6 hours (longest ring 6.00h across 3 all-day streams)
+edge cases: 6 passed, 0 failed
+verification: 6 passed, 0 failed
+
+######## MALFORMED INPUT
+  [PASS]  1 blank ts 
+  [PASS]  2 all ts blank 
+  [PASS]  3 garbage ts 
+  [PASS]  4 non-ISO ts 
+  [PASS]  5 out-of-range ts 
+  [PASS]  6 duplicate application_id 
+  [PASS]  7 every application_id equal 
+  [PASS]  8 blank application_id 
+  [PASS]  9 missing ts column 
+  [PASS] 10 missing application_id column 
+  [PASS] 11 missing amount column 
+  [PASS] 12 missing three ID columns 
+  [PASS] 13 missing name and dob 
+  [PASS] 14 rows of empty fields 
+  [PASS] 15 NaN amount 
+  [PASS] 16 Inf and negative amount 
+  [PASS] 17 huge amount 
+  [PASS] 18 garbage dob 
+  [PASS] 19 Unicode names 
+  [PASS] 20 reordered and extra columns 
+  [PASS] 21 cp1252 bytes 
+  [PASS] 22 BOM, CRLF, spaced headers 
+  [PASS] 23 unterminated quote 
+  [PASS] 24 extra fields on a row 
+  [PASS] 25 UTF-16 with NUL-safe decode 
+malformed input: 25/25 passed, 0 failed
+
+######## APP
+warning: missing column(s) added as blank: ts
+warning: 1 duplicate or blank application_id(s) disambiguated internally
+warning: 200 blank or unreadable ts imputed
+Closing server running on port: 7860
+  [PASS] scores.csv byte-identical to run.py (batch_diffused)
+  [PASS] scores.csv byte-identical to run.py (causal_only)
+  [PASS] Ring View: graph and 3 reasons for all 87 rings
+  [PASS] malformed upload handled with notes
+  [PASS] live UI holdout endpoint responds
+app checks: 5 passed, 0 failed

@@ -1,0 +1,2318 @@
+{
+  "seed42_modes": {
+    "diffused_backfill": {
+      "tau": 0.211124,
+      "roc_auc": 0.9962,
+      "pr_auc": 0.9764,
+      "recall": 0.9431,
+      "precision": 0.9405,
+      "f1": 0.9418,
+      "fpr": 0.0048,
+      "ps_score": 97.2,
+      "tp": 348,
+      "fp": 22,
+      "tn": 4609,
+      "fn": 21,
+      "first_caught": 65,
+      "first_total": 80,
+      "later_caught": 283,
+      "later_total": 289,
+      "ring_precision": 0.9944,
+      "ring_recall": 0.8959,
+      "ring_f1": 0.9426,
+      "n_true_rings": 80,
+      "n_pred_rings": 84,
+      "det_any_pct": 100.0,
+      "det_half_pct": 100.0,
+      "pure_rings_pct": 95.2,
+      "clean_in_ring_pct": 0.17
+    },
+    "diffused_strict": {
+      "tau": 0.211124,
+      "roc_auc": 0.9962,
+      "pr_auc": 0.9764,
+      "recall": 0.9431,
+      "precision": 0.9405,
+      "f1": 0.9418,
+      "fpr": 0.0048,
+      "ps_score": 96.9,
+      "tp": 348,
+      "fp": 22,
+      "tn": 4609,
+      "fn": 21,
+      "first_caught": 65,
+      "first_total": 80,
+      "later_caught": 283,
+      "later_total": 289,
+      "ring_precision": 0.9957,
+      "ring_recall": 0.8745,
+      "ring_f1": 0.9312,
+      "n_true_rings": 80,
+      "n_pred_rings": 83,
+      "det_any_pct": 100.0,
+      "det_half_pct": 98.8,
+      "pure_rings_pct": 96.4,
+      "clean_in_ring_pct": 0.13
+    },
+    "causal_backfill": {
+      "tau": 0.18881,
+      "roc_auc": 0.9137,
+      "pr_auc": 0.8202,
+      "recall": 0.7425,
+      "precision": 0.9133,
+      "f1": 0.8191,
+      "fpr": 0.0056,
+      "ps_score": 86.2,
+      "tp": 274,
+      "fp": 26,
+      "tn": 4605,
+      "fn": 95,
+      "first_caught": 0,
+      "first_total": 80,
+      "later_caught": 274,
+      "later_total": 289,
+      "ring_precision": 0.9903,
+      "ring_recall": 0.8959,
+      "ring_f1": 0.9407,
+      "n_true_rings": 80,
+      "n_pred_rings": 87,
+      "det_any_pct": 100.0,
+      "det_half_pct": 100.0,
+      "pure_rings_pct": 92.0,
+      "clean_in_ring_pct": 0.3
+    },
+    "causal_strict": {
+      "tau": 0.18881,
+      "roc_auc": 0.9137,
+      "pr_auc": 0.8202,
+      "recall": 0.7425,
+      "precision": 0.9133,
+      "f1": 0.8191,
+      "fpr": 0.0056,
+      "ps_score": 82.1,
+      "tp": 274,
+      "fp": 26,
+      "tn": 4605,
+      "fn": 95,
+      "first_caught": 0,
+      "first_total": 80,
+      "later_caught": 274,
+      "later_total": 289,
+      "ring_precision": 0.989,
+      "ring_recall": 0.5646,
+      "ring_f1": 0.7188,
+      "n_true_rings": 80,
+      "n_pred_rings": 73,
+      "det_any_pct": 85.0,
+      "det_half_pct": 83.8,
+      "pure_rings_pct": 93.2,
+      "clean_in_ring_pct": 0.22
+    }
+  },
+  "backstop_rows_seed42": 2,
+  "roc_curves": {
+    "diffused": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0006,
+        "tpr": 0.71
+      },
+      {
+        "fpr": 0.0026,
+        "tpr": 0.916
+      },
+      {
+        "fpr": 0.0063,
+        "tpr": 0.9458
+      },
+      {
+        "fpr": 0.0149,
+        "tpr": 0.9648
+      },
+      {
+        "fpr": 0.0341,
+        "tpr": 0.9783
+      },
+      {
+        "fpr": 0.0529,
+        "tpr": 0.9919
+      },
+      {
+        "fpr": 0.1691,
+        "tpr": 0.9919
+      },
+      {
+        "fpr": 0.2,
+        "tpr": 0.9946
+      },
+      {
+        "fpr": 0.2401,
+        "tpr": 0.9946
+      },
+      {
+        "fpr": 0.2563,
+        "tpr": 0.9973
+      },
+      {
+        "fpr": 0.2645,
+        "tpr": 0.9973
+      },
+      {
+        "fpr": 0.2781,
+        "tpr": 0.9973
+      },
+      {
+        "fpr": 0.2924,
+        "tpr": 0.9973
+      },
+      {
+        "fpr": 0.3086,
+        "tpr": 0.9973
+      },
+      {
+        "fpr": 0.328,
+        "tpr": 0.9973
+      },
+      {
+        "fpr": 0.3405,
+        "tpr": 0.9973
+      },
+      {
+        "fpr": 0.3554,
+        "tpr": 0.9973
+      },
+      {
+        "fpr": 0.3664,
+        "tpr": 0.9973
+      },
+      {
+        "fpr": 0.3757,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.396,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.4034,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.4163,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.4336,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.4429,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.4548,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.471,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.482,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.4977,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.5083,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.5236,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.5338,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.5409,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.5496,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.5593,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.5701,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.5785,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.5902,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.596,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.6079,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.6171,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.6262,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.6431,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.6545,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.6644,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.6718,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.6811,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.6973,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.7223,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.7409,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.7702,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.7892,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.8264,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.8409,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.8653,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.8938,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.9201,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.9449,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.975,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "causal": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0009,
+        "tpr": 0.7236
+      },
+      {
+        "fpr": 0.0073,
+        "tpr": 0.7453
+      },
+      {
+        "fpr": 0.0222,
+        "tpr": 0.7669
+      },
+      {
+        "fpr": 0.0421,
+        "tpr": 0.7832
+      },
+      {
+        "fpr": 0.0615,
+        "tpr": 0.7995
+      },
+      {
+        "fpr": 0.1071,
+        "tpr": 0.8157
+      },
+      {
+        "fpr": 0.1406,
+        "tpr": 0.832
+      },
+      {
+        "fpr": 0.1734,
+        "tpr": 0.8374
+      },
+      {
+        "fpr": 0.1959,
+        "tpr": 0.8401
+      },
+      {
+        "fpr": 0.2369,
+        "tpr": 0.8482
+      },
+      {
+        "fpr": 0.2505,
+        "tpr": 0.8537
+      },
+      {
+        "fpr": 0.2606,
+        "tpr": 0.8537
+      },
+      {
+        "fpr": 0.2695,
+        "tpr": 0.8618
+      },
+      {
+        "fpr": 0.2954,
+        "tpr": 0.8618
+      },
+      {
+        "fpr": 0.3166,
+        "tpr": 0.8645
+      },
+      {
+        "fpr": 0.3282,
+        "tpr": 0.8699
+      },
+      {
+        "fpr": 0.3416,
+        "tpr": 0.8753
+      },
+      {
+        "fpr": 0.352,
+        "tpr": 0.8753
+      },
+      {
+        "fpr": 0.3641,
+        "tpr": 0.8808
+      },
+      {
+        "fpr": 0.3796,
+        "tpr": 0.8862
+      },
+      {
+        "fpr": 0.39,
+        "tpr": 0.8943
+      },
+      {
+        "fpr": 0.398,
+        "tpr": 0.897
+      },
+      {
+        "fpr": 0.4116,
+        "tpr": 0.8997
+      },
+      {
+        "fpr": 0.4241,
+        "tpr": 0.9051
+      },
+      {
+        "fpr": 0.4325,
+        "tpr": 0.9106
+      },
+      {
+        "fpr": 0.4476,
+        "tpr": 0.9133
+      },
+      {
+        "fpr": 0.4647,
+        "tpr": 0.916
+      },
+      {
+        "fpr": 0.4744,
+        "tpr": 0.9241
+      },
+      {
+        "fpr": 0.4889,
+        "tpr": 0.9241
+      },
+      {
+        "fpr": 0.4954,
+        "tpr": 0.9268
+      },
+      {
+        "fpr": 0.5118,
+        "tpr": 0.9322
+      },
+      {
+        "fpr": 0.5252,
+        "tpr": 0.9322
+      },
+      {
+        "fpr": 0.534,
+        "tpr": 0.935
+      },
+      {
+        "fpr": 0.5457,
+        "tpr": 0.9377
+      },
+      {
+        "fpr": 0.5558,
+        "tpr": 0.9377
+      },
+      {
+        "fpr": 0.564,
+        "tpr": 0.9377
+      },
+      {
+        "fpr": 0.5789,
+        "tpr": 0.9377
+      },
+      {
+        "fpr": 0.5835,
+        "tpr": 0.9431
+      },
+      {
+        "fpr": 0.5949,
+        "tpr": 0.9458
+      },
+      {
+        "fpr": 0.6057,
+        "tpr": 0.9512
+      },
+      {
+        "fpr": 0.6148,
+        "tpr": 0.9512
+      },
+      {
+        "fpr": 0.6297,
+        "tpr": 0.9539
+      },
+      {
+        "fpr": 0.6381,
+        "tpr": 0.9621
+      },
+      {
+        "fpr": 0.6478,
+        "tpr": 0.9621
+      },
+      {
+        "fpr": 0.658,
+        "tpr": 0.9648
+      },
+      {
+        "fpr": 0.67,
+        "tpr": 0.9648
+      },
+      {
+        "fpr": 0.6778,
+        "tpr": 0.9702
+      },
+      {
+        "fpr": 0.7007,
+        "tpr": 0.9729
+      },
+      {
+        "fpr": 0.7225,
+        "tpr": 0.9783
+      },
+      {
+        "fpr": 0.7415,
+        "tpr": 0.9783
+      },
+      {
+        "fpr": 0.7748,
+        "tpr": 0.981
+      },
+      {
+        "fpr": 0.7895,
+        "tpr": 0.9864
+      },
+      {
+        "fpr": 0.8214,
+        "tpr": 0.9919
+      },
+      {
+        "fpr": 0.8363,
+        "tpr": 0.9973
+      },
+      {
+        "fpr": 0.865,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.8985,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.9382,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.965,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ]
+  },
+  "pr_curves": {
+    "diffused": [
+      {
+        "recall": 1.0,
+        "precision": 0.0738
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.075
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0764
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0777
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0791
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0805
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.082
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0835
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0851
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0868
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0886
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0903
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0922
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0942
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0962
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0984
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1007
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.103
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1055
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1085
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1114
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1146
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1179
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1215
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1253
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1293
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1336
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.138
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1426
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1476
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.153
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1587
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1651
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.1722
+      },
+      {
+        "recall": 0.9973,
+        "precision": 0.179
+      },
+      {
+        "recall": 0.9973,
+        "precision": 0.187
+      },
+      {
+        "recall": 0.9973,
+        "precision": 0.1962
+      },
+      {
+        "recall": 0.9973,
+        "precision": 0.2055
+      },
+      {
+        "recall": 0.9973,
+        "precision": 0.2158
+      },
+      {
+        "recall": 0.9973,
+        "precision": 0.2273
+      },
+      {
+        "recall": 0.9946,
+        "precision": 0.2399
+      },
+      {
+        "recall": 0.9946,
+        "precision": 0.2536
+      },
+      {
+        "recall": 0.9946,
+        "precision": 0.2687
+      },
+      {
+        "recall": 0.9946,
+        "precision": 0.2858
+      },
+      {
+        "recall": 0.9919,
+        "precision": 0.3042
+      },
+      {
+        "recall": 0.9919,
+        "precision": 0.3271
+      },
+      {
+        "recall": 0.9919,
+        "precision": 0.3526
+      },
+      {
+        "recall": 0.9919,
+        "precision": 0.382
+      },
+      {
+        "recall": 0.9919,
+        "precision": 0.4169
+      },
+      {
+        "recall": 0.9919,
+        "precision": 0.4581
+      },
+      {
+        "recall": 0.9919,
+        "precision": 0.5097
+      },
+      {
+        "recall": 0.9919,
+        "precision": 0.5728
+      },
+      {
+        "recall": 0.981,
+        "precision": 0.6476
+      },
+      {
+        "recall": 0.9702,
+        "precision": 0.7474
+      },
+      {
+        "recall": 0.9621,
+        "precision": 0.8875
+      },
+      {
+        "recall": 0.8428,
+        "precision": 0.9719
+      },
+      {
+        "recall": 0.6504,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.4363,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.2168,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.0,
+        "precision": 1.0
+      }
+    ],
+    "causal": [
+      {
+        "recall": 1.0,
+        "precision": 0.0738
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.075
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0763
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0776
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0791
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0805
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.082
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0835
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.0851
+      },
+      {
+        "recall": 0.9973,
+        "precision": 0.0866
+      },
+      {
+        "recall": 0.9919,
+        "precision": 0.0878
+      },
+      {
+        "recall": 0.9864,
+        "precision": 0.0891
+      },
+      {
+        "recall": 0.9837,
+        "precision": 0.0907
+      },
+      {
+        "recall": 0.981,
+        "precision": 0.0924
+      },
+      {
+        "recall": 0.9783,
+        "precision": 0.0941
+      },
+      {
+        "recall": 0.9783,
+        "precision": 0.0962
+      },
+      {
+        "recall": 0.9783,
+        "precision": 0.0984
+      },
+      {
+        "recall": 0.9729,
+        "precision": 0.1002
+      },
+      {
+        "recall": 0.9702,
+        "precision": 0.1023
+      },
+      {
+        "recall": 0.9648,
+        "precision": 0.1044
+      },
+      {
+        "recall": 0.9621,
+        "precision": 0.1071
+      },
+      {
+        "recall": 0.9512,
+        "precision": 0.1088
+      },
+      {
+        "recall": 0.9485,
+        "precision": 0.1116
+      },
+      {
+        "recall": 0.9431,
+        "precision": 0.1144
+      },
+      {
+        "recall": 0.9377,
+        "precision": 0.1172
+      },
+      {
+        "recall": 0.9377,
+        "precision": 0.1209
+      },
+      {
+        "recall": 0.9322,
+        "precision": 0.1241
+      },
+      {
+        "recall": 0.9322,
+        "precision": 0.1283
+      },
+      {
+        "recall": 0.9241,
+        "precision": 0.1318
+      },
+      {
+        "recall": 0.916,
+        "precision": 0.1351
+      },
+      {
+        "recall": 0.916,
+        "precision": 0.14
+      },
+      {
+        "recall": 0.9079,
+        "precision": 0.144
+      },
+      {
+        "recall": 0.8997,
+        "precision": 0.1483
+      },
+      {
+        "recall": 0.897,
+        "precision": 0.1541
+      },
+      {
+        "recall": 0.8835,
+        "precision": 0.1586
+      },
+      {
+        "recall": 0.8753,
+        "precision": 0.164
+      },
+      {
+        "recall": 0.8726,
+        "precision": 0.1713
+      },
+      {
+        "recall": 0.8672,
+        "precision": 0.1786
+      },
+      {
+        "recall": 0.8645,
+        "precision": 0.1867
+      },
+      {
+        "recall": 0.8618,
+        "precision": 0.1959
+      },
+      {
+        "recall": 0.8591,
+        "precision": 0.2061
+      },
+      {
+        "recall": 0.8509,
+        "precision": 0.2166
+      },
+      {
+        "recall": 0.8428,
+        "precision": 0.2277
+      },
+      {
+        "recall": 0.8401,
+        "precision": 0.2412
+      },
+      {
+        "recall": 0.8401,
+        "precision": 0.2577
+      },
+      {
+        "recall": 0.8374,
+        "precision": 0.2756
+      },
+      {
+        "recall": 0.8347,
+        "precision": 0.297
+      },
+      {
+        "recall": 0.832,
+        "precision": 0.3211
+      },
+      {
+        "recall": 0.8266,
+        "precision": 0.3478
+      },
+      {
+        "recall": 0.8157,
+        "precision": 0.3777
+      },
+      {
+        "recall": 0.8076,
+        "precision": 0.415
+      },
+      {
+        "recall": 0.8076,
+        "precision": 0.4671
+      },
+      {
+        "recall": 0.7967,
+        "precision": 0.5259
+      },
+      {
+        "recall": 0.7832,
+        "precision": 0.6033
+      },
+      {
+        "recall": 0.7696,
+        "precision": 0.7118
+      },
+      {
+        "recall": 0.7507,
+        "precision": 0.8656
+      },
+      {
+        "recall": 0.6504,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.4363,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.2168,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.0,
+        "precision": 1.0
+      }
+    ]
+  },
+  "score_separation": [
+    {
+      "bin": "0.00",
+      "clean": 4331,
+      "fraud": 3,
+      "clean_pct": 93.52,
+      "fraud_pct": 0.81
+    },
+    {
+      "bin": "0.05",
+      "clean": 216,
+      "fraud": 9,
+      "clean_pct": 4.66,
+      "fraud_pct": 2.44
+    },
+    {
+      "bin": "0.10",
+      "clean": 44,
+      "fraud": 4,
+      "clean_pct": 0.95,
+      "fraud_pct": 1.08
+    },
+    {
+      "bin": "0.15",
+      "clean": 17,
+      "fraud": 5,
+      "clean_pct": 0.37,
+      "fraud_pct": 1.36
+    },
+    {
+      "bin": "0.20",
+      "clean": 4,
+      "fraud": 0,
+      "clean_pct": 0.09,
+      "fraud_pct": 0.0
+    },
+    {
+      "bin": "0.25",
+      "clean": 2,
+      "fraud": 2,
+      "clean_pct": 0.04,
+      "fraud_pct": 0.54
+    },
+    {
+      "bin": "0.30",
+      "clean": 1,
+      "fraud": 2,
+      "clean_pct": 0.02,
+      "fraud_pct": 0.54
+    },
+    {
+      "bin": "0.35",
+      "clean": 4,
+      "fraud": 4,
+      "clean_pct": 0.09,
+      "fraud_pct": 1.08
+    },
+    {
+      "bin": "0.40",
+      "clean": 2,
+      "fraud": 4,
+      "clean_pct": 0.04,
+      "fraud_pct": 1.08
+    },
+    {
+      "bin": "0.45",
+      "clean": 1,
+      "fraud": 57,
+      "clean_pct": 0.02,
+      "fraud_pct": 15.45
+    },
+    {
+      "bin": "0.50",
+      "clean": 1,
+      "fraud": 11,
+      "clean_pct": 0.02,
+      "fraud_pct": 2.98
+    },
+    {
+      "bin": "0.55",
+      "clean": 4,
+      "fraud": 0,
+      "clean_pct": 0.09,
+      "fraud_pct": 0.0
+    },
+    {
+      "bin": "0.60",
+      "clean": 1,
+      "fraud": 4,
+      "clean_pct": 0.02,
+      "fraud_pct": 1.08
+    },
+    {
+      "bin": "0.65",
+      "clean": 2,
+      "fraud": 4,
+      "clean_pct": 0.04,
+      "fraud_pct": 1.08
+    },
+    {
+      "bin": "0.70",
+      "clean": 0,
+      "fraud": 2,
+      "clean_pct": 0.0,
+      "fraud_pct": 0.54
+    },
+    {
+      "bin": "0.75",
+      "clean": 1,
+      "fraud": 1,
+      "clean_pct": 0.02,
+      "fraud_pct": 0.27
+    },
+    {
+      "bin": "0.80",
+      "clean": 0,
+      "fraud": 0,
+      "clean_pct": 0.0,
+      "fraud_pct": 0.0
+    },
+    {
+      "bin": "0.85",
+      "clean": 0,
+      "fraud": 4,
+      "clean_pct": 0.0,
+      "fraud_pct": 1.08
+    },
+    {
+      "bin": "0.90",
+      "clean": 0,
+      "fraud": 212,
+      "clean_pct": 0.0,
+      "fraud_pct": 57.45
+    },
+    {
+      "bin": "0.95",
+      "clean": 0,
+      "fraud": 41,
+      "clean_pct": 0.0,
+      "fraud_pct": 11.11
+    }
+  ],
+  "families": [
+    {
+      "family_id": "F01_shared_payout_funnel",
+      "code": "F01",
+      "name": "Shared Payout Funnel",
+      "description": "Different borrowers funnelling loan payouts into the same bank account.",
+      "rows": 25,
+      "caught_diffused": 25,
+      "recall_diffused": 1.0,
+      "caught_causal": 21,
+      "recall_causal": 0.84,
+      "rings_hit": 4,
+      "rings_total": 4,
+      "lofo_v3": 1.0,
+      "lofo_scale1": 1.0
+    },
+    {
+      "family_id": "F02_device_farm_id_tweaks",
+      "code": "F02",
+      "name": "Device Farm (ID Tweaks)",
+      "description": "One identity tweaking names/DOBs repeatedly on the same device.",
+      "rows": 25,
+      "caught_diffused": 25,
+      "recall_diffused": 1.0,
+      "caught_causal": 19,
+      "recall_causal": 0.76,
+      "rings_hit": 5,
+      "rings_total": 5,
+      "lofo_v3": 0.0571,
+      "lofo_scale1": 0.0286
+    },
+    {
+      "family_id": "F03_recycled_burner_sim",
+      "code": "F03",
+      "name": "Recycled Burner SIM",
+      "description": "One SIM reused across different borrowers and distant PIN codes.",
+      "rows": 25,
+      "caught_diffused": 25,
+      "recall_diffused": 1.0,
+      "caught_causal": 20,
+      "recall_causal": 0.8,
+      "rings_hit": 5,
+      "rings_total": 5,
+      "lofo_v3": 1.0,
+      "lofo_scale1": 1.0
+    },
+    {
+      "family_id": "F04_identifier_rotation_chain",
+      "code": "F04",
+      "name": "Identifier Rotation Chain",
+      "description": "Sequential chain rotating device \u2192 SIM \u2192 payout account at each hop.",
+      "rows": 24,
+      "caught_diffused": 20,
+      "recall_diffused": 0.8333,
+      "caught_causal": 16,
+      "recall_causal": 0.6667,
+      "rings_hit": 6,
+      "rings_total": 6,
+      "lofo_v3": 0.76,
+      "lofo_scale1": 0.76
+    },
+    {
+      "family_id": "F05_coordinated_script_burst",
+      "code": "F05",
+      "name": "Coordinated Script Burst",
+      "description": "Web burst in one PIN with identical loan amounts across different banks (no shared ID).",
+      "rows": 25,
+      "caught_diffused": 22,
+      "recall_diffused": 0.88,
+      "caught_causal": 22,
+      "recall_causal": 0.88,
+      "rings_hit": 3,
+      "rings_total": 3,
+      "lofo_v3": 0.8762,
+      "lofo_scale1": 0.8762
+    },
+    {
+      "family_id": "F06_agent_straw_borrowers",
+      "code": "F06",
+      "name": "Agent Straw Borrowers",
+      "description": "Agent-assisted high-value loans at one branch within hours (no shared ID).",
+      "rows": 25,
+      "caught_diffused": 15,
+      "recall_diffused": 0.6,
+      "caught_causal": 15,
+      "recall_causal": 0.6,
+      "rings_hit": 4,
+      "rings_total": 4,
+      "lofo_v3": 0.3619,
+      "lofo_scale1": 0.381
+    },
+    {
+      "family_id": "F07_slow_drip_sleeper",
+      "code": "F07",
+      "name": "Slow-Drip Sleeper Ring",
+      "description": "Shared account or SIM spaced slowly across 20\u201385 days.",
+      "rows": 25,
+      "caught_diffused": 25,
+      "recall_diffused": 1.0,
+      "caught_causal": 18,
+      "recall_causal": 0.72,
+      "rings_hit": 7,
+      "rings_total": 7,
+      "lofo_v3": 1.0,
+      "lofo_scale1": 1.0
+    },
+    {
+      "family_id": "F08_pure_identity_reuse",
+      "code": "F08",
+      "name": "Pure Identity Reuse",
+      "description": "Same person applying repeatedly with fresh devices, SIMs, and accounts.",
+      "rows": 25,
+      "caught_diffused": 25,
+      "recall_diffused": 1.0,
+      "caught_causal": 19,
+      "recall_causal": 0.76,
+      "rings_hit": 6,
+      "rings_total": 6,
+      "lofo_v3": 1.0,
+      "lofo_scale1": 1.0
+    },
+    {
+      "family_id": "F09_cross_channel_mesh",
+      "code": "F09",
+      "name": "Cross-Channel Mesh",
+      "description": "Two people cycling combos of devices, SIMs, and accounts across web and Android.",
+      "rows": 25,
+      "caught_diffused": 25,
+      "recall_diffused": 1.0,
+      "caught_causal": 20,
+      "recall_causal": 0.8,
+      "rings_hit": 5,
+      "rings_total": 5,
+      "lofo_v3": 0.981,
+      "lofo_scale1": 1.0
+    },
+    {
+      "family_id": "F10_small_tight_pair",
+      "code": "F10",
+      "name": "Small Tight Pair",
+      "description": "Pair of applications minutes apart sharing device plus account or SIM.",
+      "rows": 24,
+      "caught_diffused": 24,
+      "recall_diffused": 1.0,
+      "caught_causal": 12,
+      "recall_causal": 0.5,
+      "rings_hit": 12,
+      "rings_total": 12,
+      "lofo_v3": 0.6078,
+      "lofo_scale1": 0.598
+    },
+    {
+      "family_id": "F11_first_party_stacking",
+      "code": "F11",
+      "name": "First-Party Stacking",
+      "description": "One person stacking identical loans rapidly across web and Android.",
+      "rows": 25,
+      "caught_diffused": 25,
+      "recall_diffused": 1.0,
+      "caught_causal": 20,
+      "recall_causal": 0.8,
+      "rings_hit": 5,
+      "rings_total": 5,
+      "lofo_v3": 0.9896,
+      "lofo_scale1": 1.0
+    },
+    {
+      "family_id": "F12_test_and_drain",
+      "code": "F12",
+      "name": "Test-and-Drain Probe",
+      "description": "Tiny probe loan (\u20b91k\u2013\u20b92k) followed by high-value drains (\u20b940k\u2013\u20b950k).",
+      "rows": 25,
+      "caught_diffused": 25,
+      "recall_diffused": 1.0,
+      "caught_causal": 20,
+      "recall_causal": 0.8,
+      "rings_hit": 5,
+      "rings_total": 5,
+      "lofo_v3": 1.0,
+      "lofo_scale1": 1.0
+    },
+    {
+      "family_id": "F13_geo_teleport_device",
+      "code": "F13",
+      "name": "Geo-Teleporting Device",
+      "description": "Single device submitting from 3 distant PIN zones inside 30 minutes.",
+      "rows": 25,
+      "caught_diffused": 25,
+      "recall_diffused": 1.0,
+      "caught_causal": 19,
+      "recall_causal": 0.76,
+      "rings_hit": 6,
+      "rings_total": 6,
+      "lofo_v3": 0.8667,
+      "lofo_scale1": 0.1143
+    },
+    {
+      "family_id": "F14_nocturnal_emulator_sweep",
+      "code": "F14",
+      "name": "Nocturnal Emulator Sweep",
+      "description": "Midnight\u20134 AM Android burst from one PIN and bank branch (no shared ID).",
+      "rows": 25,
+      "caught_diffused": 21,
+      "recall_diffused": 0.84,
+      "caught_causal": 21,
+      "recall_causal": 0.84,
+      "rings_hit": 4,
+      "rings_total": 4,
+      "lofo_v3": 0.8286,
+      "lofo_scale1": 0.8286
+    },
+    {
+      "family_id": "F15_hub_spoke_broker",
+      "code": "F15",
+      "name": "Hub-and-Spoke Broker",
+      "description": "Central broker connected to 3 spokes and 3 outer leaves via mixed IDs.",
+      "rows": 21,
+      "caught_diffused": 21,
+      "recall_diffused": 1.0,
+      "caught_causal": 12,
+      "recall_causal": 0.5714,
+      "rings_hit": 3,
+      "rings_total": 3,
+      "lofo_v3": 0.9881,
+      "lofo_scale1": 1.0
+    },
+    {
+      "family_id": "Z_zero_hardware_burst",
+      "code": "Z01",
+      "name": "Zero-Hardware Burst (Augmented)",
+      "description": "Augmented zero-hardware bursts across single or neighbouring PIN codes.",
+      "rows": 258,
+      "caught_diffused": null,
+      "recall_diffused": null,
+      "caught_causal": null,
+      "recall_causal": null,
+      "rings_hit": null,
+      "rings_total": null,
+      "lofo_v3": 0.5814,
+      "lofo_scale1": 0.5769
+    }
+  ],
+  "hard_negatives": [
+    {
+      "id": "honest_repeat_borrower",
+      "label": "Honest Repeat Borrowers",
+      "total": 189,
+      "fp_diffused": 0,
+      "fp_rate_diffused_pct": 0.0,
+      "fp_causal": 0,
+      "fp_rate_causal_pct": 0.0
+    },
+    {
+      "id": "family_shared_phone",
+      "label": "Family Shared Phone (incl. twins)",
+      "total": 80,
+      "fp_diffused": 1,
+      "fp_rate_diffused_pct": 1.25,
+      "fp_causal": 2,
+      "fp_rate_causal_pct": 2.5
+    },
+    {
+      "id": "busy_daytime_branch",
+      "label": "Busy Daytime Branch Rush",
+      "total": 153,
+      "fp_diffused": 14,
+      "fp_rate_diffused_pct": 9.15,
+      "fp_causal": 16,
+      "fp_rate_causal_pct": 10.46
+    },
+    {
+      "id": "recycled_sim",
+      "label": "Recycled SIM (> 90 days)",
+      "total": 60,
+      "fp_diffused": 0,
+      "fp_rate_diffused_pct": 0.0,
+      "fp_causal": 0,
+      "fp_rate_causal_pct": 0.0
+    },
+    {
+      "id": "honest_commuter",
+      "label": "Honest Commuters (home/work PIN)",
+      "total": 80,
+      "fp_diffused": 0,
+      "fp_rate_diffused_pct": 0.0,
+      "fp_causal": 0,
+      "fp_rate_causal_pct": 0.0
+    }
+  ],
+  "feature_importance_top15": [
+    {
+      "raw": "p1",
+      "label": "Pass-1 initial fraud score",
+      "gain_pct": 69.59,
+      "group": "Propagation"
+    },
+    {
+      "raw": "comp_unique_devices",
+      "label": "Unique devices in cluster",
+      "gain_pct": 4.0,
+      "group": "Graph & Component"
+    },
+    {
+      "raw": "mean_1hop_p1",
+      "label": "Average Pass-1 score among direct links",
+      "gain_pct": 3.74,
+      "group": "Propagation"
+    },
+    {
+      "raw": "eb_pin_15m",
+      "label": "PIN code spike surprise (15 min)",
+      "gain_pct": 3.19,
+      "group": "Empirical-Bayes"
+    },
+    {
+      "raw": "amount",
+      "label": "Loan amount requested (INR)",
+      "gain_pct": 2.0,
+      "group": "Velocity & Behaviour"
+    },
+    {
+      "raw": "eb_pin_60m",
+      "label": "PIN code spike surprise (60 min)",
+      "gain_pct": 1.96,
+      "group": "Empirical-Bayes"
+    },
+    {
+      "raw": "hour_cos",
+      "label": "Time-of-day cycle (cosine)",
+      "gain_pct": 1.78,
+      "group": "Velocity & Behaviour"
+    },
+    {
+      "raw": "hour_sin",
+      "label": "Time-of-day cycle (sine)",
+      "gain_pct": 1.73,
+      "group": "Velocity & Behaviour"
+    },
+    {
+      "raw": "eb_branch_60m",
+      "label": "Branch spike surprise (60 min)",
+      "gain_pct": 1.43,
+      "group": "Empirical-Bayes"
+    },
+    {
+      "raw": "eb_branch_15m",
+      "label": "Branch spike surprise (15 min)",
+      "gain_pct": 1.3,
+      "group": "Empirical-Bayes"
+    },
+    {
+      "raw": "eb_same_amt_pin_1h",
+      "label": "Same-amount spike surprise in PIN (1 hr)",
+      "gain_pct": 1.3,
+      "group": "Empirical-Bayes"
+    },
+    {
+      "raw": "er_pin_15m_count",
+      "label": "PIN code volume (last 15 min)",
+      "gain_pct": 1.22,
+      "group": "Velocity & Behaviour"
+    },
+    {
+      "raw": "max_1hop_p1",
+      "label": "Highest Pass-1 score among direct links",
+      "gain_pct": 0.87,
+      "group": "Propagation"
+    },
+    {
+      "raw": "mins_since_device",
+      "label": "Minutes since device last seen",
+      "gain_pct": 0.82,
+      "group": "Velocity & Behaviour"
+    },
+    {
+      "raw": "comp_size",
+      "label": "Linked cluster size",
+      "gain_pct": 0.69,
+      "group": "Graph & Component"
+    }
+  ],
+  "report": {
+    "side_by_side": [
+      {
+        "metric": "Seed-42 ROC-AUC / PR-AUC",
+        "v2": "0.9964 / 0.9778",
+        "v3": "0.9962 / 0.9764"
+      },
+      {
+        "metric": "Recall / precision / F1",
+        "v2": "96.21% / 92.45% / 0.9429",
+        "v3": "94.31% / 94.05% / 0.9418"
+      },
+      {
+        "metric": "FPR (false positives)",
+        "v2": "0.63% (29)",
+        "v3": "0.48% (22)"
+      },
+      {
+        "metric": "First applicants / later",
+        "v2": "69/80, 286/289",
+        "v3": "65/80, 283/289"
+      },
+      {
+        "metric": "Causal-only recall / FPR",
+        "v2": "75.61% / 0.82%",
+        "v3": "74.25% / 0.56%"
+      },
+      {
+        "metric": "PS-style score",
+        "v2": "97.2",
+        "v3": "97.2"
+      },
+      {
+        "metric": "Busy-branch FP / family-phone FP",
+        "v2": "14/153, 4/80",
+        "v3": "14/153, 1/80"
+      },
+      {
+        "metric": "ER-merged twins flagged",
+        "v2": "0/11",
+        "v3": "0/11"
+      },
+      {
+        "metric": "F06 caught (rings)",
+        "v2": "18/25 (4/4)",
+        "v3": "15/25 (4/4)"
+      },
+      {
+        "metric": "Ring F1 backfill / strict",
+        "v2": "0.9454 / 0.9454",
+        "v3": "0.9426 / 0.9312"
+      },
+      {
+        "metric": "Pure rings / clean rows in a ring",
+        "v2": "95.2% / 0.17%",
+        "v3": "95.2% / 0.17%"
+      },
+      {
+        "metric": "Mean LOFO recall F01-F15",
+        "v2": "0.766",
+        "v3": "0.821"
+      },
+      {
+        "metric": "LOFO F02",
+        "v2": "0.705",
+        "v3": "0.057"
+      },
+      {
+        "metric": "LOFO F05",
+        "v2": "0.105",
+        "v3": "0.876"
+      },
+      {
+        "metric": "LOFO F06",
+        "v2": "0.048",
+        "v3": "0.362"
+      },
+      {
+        "metric": "LOFO F13",
+        "v2": "1.000",
+        "v3": "0.867"
+      },
+      {
+        "metric": "LOFO F14",
+        "v2": "0.010",
+        "v3": "0.829"
+      },
+      {
+        "metric": "LOFO F15",
+        "v2": "0.750",
+        "v3": "0.988"
+      },
+      {
+        "metric": "Worst honest-flagged, 6 unseen batches",
+        "v2": "1.14%",
+        "v3": "0.89%"
+      },
+      {
+        "metric": "V2+outliers 301 / 302: PS score",
+        "v2": "46.3 / 45.4",
+        "v3": "93.8 / 95.1"
+      },
+      {
+        "metric": "V2+outliers 301 / 302: honest flagged",
+        "v2": "7.61% / 6.83% FAIL",
+        "v3": "0.83% / 0.71% PASS"
+      },
+      {
+        "metric": "Malformed-input crashes (25-case suite here)",
+        "v2": "19",
+        "v3": "0"
+      },
+      {
+        "metric": "Cold start, 5,000 rows, worst of 3",
+        "v2": "1.20 s (earlier run)",
+        "v3": "1.13 s"
+      }
+    ],
+    "unseen_stress": [
+      {
+        "version": "V3",
+        "dataset": "seed 201 default",
+        "ps": 94.8,
+        "honest_pct": 0.89,
+        "status": "PASS",
+        "recall": 0.9593,
+        "precision": 0.8962,
+        "ring_f1": 0.9487,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V2",
+        "dataset": "seed 201 default",
+        "ps": 94.3,
+        "honest_pct": 1.14,
+        "status": "PASS",
+        "recall": 0.9648,
+        "precision": 0.8704,
+        "ring_f1": 0.9409,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V3",
+        "dataset": "seed 202 default",
+        "ps": 96.3,
+        "honest_pct": 0.56,
+        "status": "PASS",
+        "recall": 0.9508,
+        "precision": 0.9305,
+        "ring_f1": 0.9573,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V2",
+        "dataset": "seed 202 default",
+        "ps": 94.8,
+        "honest_pct": 0.82,
+        "status": "PASS",
+        "recall": 0.9563,
+        "precision": 0.9021,
+        "ring_f1": 0.9401,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V3",
+        "dataset": "seed 203 default",
+        "ps": 97.0,
+        "honest_pct": 0.76,
+        "status": "PASS",
+        "recall": 0.9539,
+        "precision": 0.9096,
+        "ring_f1": 0.9458,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V2",
+        "dataset": "seed 203 default",
+        "ps": 96.6,
+        "honest_pct": 0.63,
+        "status": "PASS",
+        "recall": 0.9621,
+        "precision": 0.9245,
+        "ring_f1": 0.9421,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V3",
+        "dataset": "seed 201 randomized",
+        "ps": 96.3,
+        "honest_pct": 0.43,
+        "status": "PASS",
+        "recall": 0.9645,
+        "precision": 0.8859,
+        "ring_f1": 0.9514,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V2",
+        "dataset": "seed 201 randomized",
+        "ps": 94.9,
+        "honest_pct": 0.72,
+        "status": "PASS",
+        "recall": 0.9645,
+        "precision": 0.8232,
+        "ring_f1": 0.9487,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V3",
+        "dataset": "seed 202 randomized",
+        "ps": 97.0,
+        "honest_pct": 0.72,
+        "status": "PASS",
+        "recall": 0.9544,
+        "precision": 0.9234,
+        "ring_f1": 0.946,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V2",
+        "dataset": "seed 202 randomized",
+        "ps": 96.4,
+        "honest_pct": 0.76,
+        "status": "PASS",
+        "recall": 0.9568,
+        "precision": 0.9194,
+        "ring_f1": 0.9415,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V3",
+        "dataset": "seed 203 randomized",
+        "ps": 94.4,
+        "honest_pct": 0.7,
+        "status": "PASS",
+        "recall": 0.9527,
+        "precision": 0.8256,
+        "ring_f1": 0.9412,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V2",
+        "dataset": "seed 203 randomized",
+        "ps": 94.1,
+        "honest_pct": 0.7,
+        "status": "PASS",
+        "recall": 0.9645,
+        "precision": 0.8274,
+        "ring_f1": 0.9342,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V3",
+        "dataset": "seed 301 default",
+        "ps": 96.5,
+        "honest_pct": 0.67,
+        "status": "PASS",
+        "recall": 0.9508,
+        "precision": 0.9182,
+        "ring_f1": 0.9528,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V2",
+        "dataset": "seed 301 default",
+        "ps": 95.6,
+        "honest_pct": 0.78,
+        "status": "PASS",
+        "recall": 0.959,
+        "precision": 0.907,
+        "ring_f1": 0.9497,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V3",
+        "dataset": "seed 302 default",
+        "ps": 95.8,
+        "honest_pct": 0.65,
+        "status": "PASS",
+        "recall": 0.9508,
+        "precision": 0.9206,
+        "ring_f1": 0.9495,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V2",
+        "dataset": "seed 302 default",
+        "ps": 94.9,
+        "honest_pct": 0.73,
+        "status": "PASS",
+        "recall": 0.9563,
+        "precision": 0.9115,
+        "ring_f1": 0.9446,
+        "is_stress": false,
+        "honest_breakdown": null
+      },
+      {
+        "version": "V3",
+        "dataset": "V2+outliers 301",
+        "ps": 93.8,
+        "honest_pct": 0.83,
+        "status": "PASS",
+        "recall": 0.933,
+        "precision": 0.9058,
+        "ring_f1": 0.9313,
+        "is_stress": true,
+        "honest_breakdown": {
+          "blank_device": {
+            "flagged": 0,
+            "total": 52
+          },
+          "cafe_phone": {
+            "flagged": 0,
+            "total": 150
+          },
+          "family_phone": {
+            "flagged": 11,
+            "total": 75
+          },
+          "scheme_day": {
+            "flagged": 2,
+            "total": 175
+          }
+        }
+      },
+      {
+        "version": "V2",
+        "dataset": "V2+outliers 301",
+        "ps": 46.3,
+        "honest_pct": 7.61,
+        "status": "FAIL",
+        "recall": 0.9261,
+        "precision": 0.5089,
+        "ring_f1": 0.1095,
+        "is_stress": true,
+        "honest_breakdown": {
+          "blank_device": {
+            "flagged": 5,
+            "total": 52
+          },
+          "cafe_phone": {
+            "flagged": 149,
+            "total": 150
+          },
+          "family_phone": {
+            "flagged": 71,
+            "total": 75
+          },
+          "scheme_day": {
+            "flagged": 125,
+            "total": 175
+          }
+        }
+      },
+      {
+        "version": "V3",
+        "dataset": "V2+outliers 302",
+        "ps": 95.1,
+        "honest_pct": 0.71,
+        "status": "PASS",
+        "recall": 0.9395,
+        "precision": 0.9182,
+        "ring_f1": 0.9453,
+        "is_stress": true,
+        "honest_breakdown": {
+          "blank_device": {
+            "flagged": 0,
+            "total": 53
+          },
+          "cafe_phone": {
+            "flagged": 0,
+            "total": 150
+          },
+          "family_phone": {
+            "flagged": 5,
+            "total": 77
+          },
+          "scheme_day": {
+            "flagged": 4,
+            "total": 150
+          }
+        }
+      },
+      {
+        "version": "V2",
+        "dataset": "V2+outliers 302",
+        "ps": 45.4,
+        "honest_pct": 6.83,
+        "status": "FAIL",
+        "recall": 0.9326,
+        "precision": 0.5368,
+        "ring_f1": 0.1116,
+        "is_stress": true,
+        "honest_breakdown": {
+          "blank_device": {
+            "flagged": 6,
+            "total": 53
+          },
+          "cafe_phone": {
+            "flagged": 149,
+            "total": 150
+          },
+          "family_phone": {
+            "flagged": 77,
+            "total": 77
+          },
+          "scheme_day": {
+            "flagged": 81,
+            "total": 150
+          }
+        }
+      }
+    ],
+    "malformed_cases": [
+      {
+        "id": 1,
+        "status": "PASS",
+        "case": "blank ts"
+      },
+      {
+        "id": 2,
+        "status": "PASS",
+        "case": "all ts blank"
+      },
+      {
+        "id": 3,
+        "status": "PASS",
+        "case": "garbage ts"
+      },
+      {
+        "id": 4,
+        "status": "PASS",
+        "case": "non-ISO ts"
+      },
+      {
+        "id": 5,
+        "status": "PASS",
+        "case": "out-of-range ts"
+      },
+      {
+        "id": 6,
+        "status": "PASS",
+        "case": "duplicate application_id"
+      },
+      {
+        "id": 7,
+        "status": "PASS",
+        "case": "every application_id equal"
+      },
+      {
+        "id": 8,
+        "status": "PASS",
+        "case": "blank application_id"
+      },
+      {
+        "id": 9,
+        "status": "PASS",
+        "case": "missing ts column"
+      },
+      {
+        "id": 10,
+        "status": "PASS",
+        "case": "missing application_id column"
+      },
+      {
+        "id": 11,
+        "status": "PASS",
+        "case": "missing amount column"
+      },
+      {
+        "id": 12,
+        "status": "PASS",
+        "case": "missing three ID columns"
+      },
+      {
+        "id": 13,
+        "status": "PASS",
+        "case": "missing name and dob"
+      },
+      {
+        "id": 14,
+        "status": "PASS",
+        "case": "rows of empty fields"
+      },
+      {
+        "id": 15,
+        "status": "PASS",
+        "case": "NaN amount"
+      },
+      {
+        "id": 16,
+        "status": "PASS",
+        "case": "Inf and negative amount"
+      },
+      {
+        "id": 17,
+        "status": "PASS",
+        "case": "huge amount"
+      },
+      {
+        "id": 18,
+        "status": "PASS",
+        "case": "garbage dob"
+      },
+      {
+        "id": 19,
+        "status": "PASS",
+        "case": "Unicode names"
+      },
+      {
+        "id": 20,
+        "status": "PASS",
+        "case": "reordered and extra columns"
+      },
+      {
+        "id": 21,
+        "status": "PASS",
+        "case": "cp1252 bytes"
+      },
+      {
+        "id": 22,
+        "status": "PASS",
+        "case": "BOM, CRLF, spaced headers"
+      },
+      {
+        "id": 23,
+        "status": "PASS",
+        "case": "unterminated quote"
+      },
+      {
+        "id": 24,
+        "status": "PASS",
+        "case": "extra fields on a row"
+      },
+      {
+        "id": 25,
+        "status": "PASS",
+        "case": "UTF-16 with NUL-safe decode"
+      }
+    ],
+    "verify_checks": [
+      {
+        "status": "PASS",
+        "check": "causal prefix invariance on X1 (first 2500 rows, 55 columns)"
+      },
+      {
+        "status": "PASS",
+        "check": "causal prefix invariance on X2 (first 2500 rows, 61 columns)"
+      },
+      {
+        "status": "PASS",
+        "check": "shuffle determinism: fraud_score and ring_id (3 shuffles, strict)"
+      },
+      {
+        "status": "PASS",
+        "check": "shuffle determinism: fraud_score and ring_id (3 shuffles, backfill, default)"
+      },
+      {
+        "status": "PASS",
+        "check": "end-to-end runtime, 5000 rows: worst 1.13s of 3 cold processes (best 1.12s, limit 2.5s)"
+      },
+      {
+        "status": "PASS",
+        "check": "amount with commas and currency symbols"
+      },
+      {
+        "status": "PASS",
+        "check": "DD/MM/YYYY dob"
+      },
+      {
+        "status": "PASS",
+        "check": "timezone-aware ts converted to Asia/Kolkata (+05:30 and Z inputs)"
+      },
+      {
+        "status": "PASS",
+        "check": "2,000 placeholder IDs: fast, same as blank, under 2% flagged (2000 rows in 0.23s, flagged=0, rows with ring_id=0)"
+      },
+      {
+        "status": "PASS",
+        "check": "0-row input (header-only file and empty file)"
+      },
+      {
+        "status": "PASS",
+        "check": "burst clusters bounded to 6 hours (longest ring 6.00h across 3 all-day streams)"
+      }
+    ],
+    "honest_limits": [
+      "On the plain seed-42 holdout V3 is not better than V2: recall, first-applicant recall, F06 and strict ring F1 are lower. Its gains are fewer false positives and robustness to shared-phone and crowd traffic.",
+      "F02 (device farm) collapses when left out of training (0.705 -> 0.057): the honest shared-phone examples teach that a shared device is harmless. It is caught 25/25 when trained on.",
+      "The V2+outliers sets reuse the training augmentation recipe with wider ranges and new seeds. They are not an independent generator, so read 0.8% as optimistic.",
+      "LOFO for F05, F06 and F14 is not fully unseen in V3: the zero-hardware augmentation contains similar bursts. V2 and V3 LOFO also use different training data.",
+      "Diffusion reads later applications. It is not available at disbursal time; use `--causal-only` for that (first-applicant recall is then 0/80).",
+      "All data is synthetic. No independent-generator, 9-family or old-outlier CSVs, and no friend V3 files, were in the workspace.",
+      "The malformed suite here is this project's own; V2 failed 19 of it (another 25-case list gave 3).",
+      "Windows commands below were not run on Windows."
+    ],
+    "scale1_lofo": {
+      "F01_shared_payout_funnel": 1.0,
+      "F02_device_farm_id_tweaks": 0.0286,
+      "F03_recycled_burner_sim": 1.0,
+      "F04_identifier_rotation_chain": 0.76,
+      "F05_coordinated_script_burst": 0.8762,
+      "F06_agent_straw_borrowers": 0.381,
+      "F07_slow_drip_sleeper": 1.0,
+      "F08_pure_identity_reuse": 1.0,
+      "F09_cross_channel_mesh": 1.0,
+      "F10_small_tight_pair": 0.598,
+      "F11_first_party_stacking": 1.0,
+      "F12_test_and_drain": 1.0,
+      "F13_geo_teleport_device": 0.1143,
+      "F14_nocturnal_emulator_sweep": 0.8286,
+      "F15_hub_spoke_broker": 1.0,
+      "Z_zero_hardware_burst": 0.5769
+    },
+    "v3_lofo": {
+      "F01_shared_payout_funnel": 1.0,
+      "F02_device_farm_id_tweaks": 0.05714285714285714,
+      "F03_recycled_burner_sim": 1.0,
+      "F04_identifier_rotation_chain": 0.76,
+      "F05_coordinated_script_burst": 0.8761904761904762,
+      "F06_agent_straw_borrowers": 0.3619047619047619,
+      "F07_slow_drip_sleeper": 1.0,
+      "F08_pure_identity_reuse": 1.0,
+      "F09_cross_channel_mesh": 0.9809523809523809,
+      "F10_small_tight_pair": 0.6078431372549019,
+      "F11_first_party_stacking": 0.9895833333333334,
+      "F12_test_and_drain": 1.0,
+      "F13_geo_teleport_device": 0.8666666666666667,
+      "F14_nocturnal_emulator_sweep": 0.8285714285714286,
+      "F15_hub_spoke_broker": 0.9880952380952381,
+      "Z_zero_hardware_burst": 0.5813953488372093
+    },
+    "er_metrics": {
+      "pairwise_precision": 0.9673,
+      "pairwise_recall": 0.9366,
+      "pairwise_f1": 0.9517,
+      "exact_cluster_all": "4,749 / 4,777 (99.41%)",
+      "exact_cluster_multi": "140 / 146 (95.89%)",
+      "tier_a_recall": 1.0,
+      "tier_a_precision": 1.0,
+      "tier_b_recall": 0.859,
+      "tier_b_precision": 0.9241,
+      "sim_split_tp": 30,
+      "sim_split_precision": 1.0,
+      "sim_split_recall": 1.0,
+      "family_phone_false_merge": "11 / 40 (27.50%)",
+      "twin_false_merge": "11 / 26 (42.31%)",
+      "er_merged_twins_flagged": "0 / 11",
+      "runtime_5k_s": 0.347,
+      "unit_edge_cases": "29 / 29 passed",
+      "twins_breakdown": [
+        {
+          "pair": "anil/anila",
+          "merged": 5,
+          "total": 5
+        },
+        {
+          "pair": "ankit/ankita",
+          "merged": 2,
+          "total": 2
+        },
+        {
+          "pair": "karan/kiran",
+          "merged": 2,
+          "total": 2
+        },
+        {
+          "pair": "neha/sneha",
+          "merged": 0,
+          "total": 5
+        },
+        {
+          "pair": "priya/riya",
+          "merged": 0,
+          "total": 5
+        },
+        {
+          "pair": "rajesh/ramesh",
+          "merged": 2,
+          "total": 2
+        },
+        {
+          "pair": "rani/ravi",
+          "merged": 0,
+          "total": 5
+        }
+      ]
+    }
+  },
+  "cold_start_ms": [
+    7549.9,
+    8640.7,
+    12534.3
+  ],
+  "runtime_limit_ms": 2500
+}

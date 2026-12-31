@@ -1,0 +1,327 @@
+{
+  "input_columns": [
+    "application_id",
+    "ts",
+    "name",
+    "dob",
+    "pin_code",
+    "device_id",
+    "sim_hash",
+    "payout_account_hash",
+    "ifsc",
+    "amount",
+    "channel"
+  ],
+  "output_columns": [
+    "application_id",
+    "fraud_score",
+    "ring_id"
+  ],
+  "features": [
+    {
+      "raw": "prior_apps_account",
+      "label": "Prior apps on payout account",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "prior_apps_device",
+      "label": "Prior apps on device",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "prior_apps_sim",
+      "label": "Prior apps on SIM",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "prior_apps_person",
+      "label": "Prior apps by same person",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "persons_per_account",
+      "label": "Distinct people using payout account",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "persons_per_device",
+      "label": "Distinct people using device",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "accounts_per_device",
+      "label": "Payout accounts linked to device",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "accounts_per_person",
+      "label": "Payout accounts used by person",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "sims_per_device",
+      "label": "SIM cards seen on device",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "devices_per_sim",
+      "label": "Devices seen with SIM card",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "comp_size",
+      "label": "Linked cluster size",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "comp_unique_persons",
+      "label": "Unique people in cluster",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "comp_unique_accounts",
+      "label": "Unique payout accounts in cluster",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "comp_unique_devices",
+      "label": "Unique devices in cluster",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "comp_unique_sims",
+      "label": "Unique SIMs in cluster",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "comp_edge_density",
+      "label": "Cluster connection density",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "comp_edges_per_node",
+      "label": "Average links per applicant",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "comp_channel_mixed",
+      "label": "Uses both web and Android channels",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "comp_min_gap_mins",
+      "label": "Shortest time gap in cluster",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "comp_median_gap_mins",
+      "label": "Median time gap in cluster",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "comp_span_mins",
+      "label": "Total time span of cluster",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "mins_since_account",
+      "label": "Minutes since account last seen",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "mins_since_device",
+      "label": "Minutes since device last seen",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "mins_since_sim",
+      "label": "Minutes since SIM last seen",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "mins_since_person",
+      "label": "Minutes since person last seen",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "er_max_name_sim",
+      "label": "Closest fuzzy name match score",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "er_branch_15m_count",
+      "label": "Bank branch volume (last 15 min)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "er_branch_60m_count",
+      "label": "Bank branch volume (last 60 min)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "er_pin_15m_count",
+      "label": "PIN code volume (last 15 min)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "er_pin_60m_count",
+      "label": "PIN code volume (last 60 min)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "session_prior_count",
+      "label": "Earlier apps in same rapid session",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "same_amt_pin_1hr_count",
+      "label": "Exact same amount in PIN (last 1 hr)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "pin_unique_ifsc_15m",
+      "label": "Distinct bank branches in PIN (15 min)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "session_amt_std",
+      "label": "Amount variation within session",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "session_interarrival_std",
+      "label": "Timing regularity within session",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "amount",
+      "label": "Loan amount requested (INR)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "amount_high_flag",
+      "label": "High loan amount (\u2265 \u20b940,000)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "is_night_ts",
+      "label": "Submitted overnight (midnight\u20135 AM)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "hour_sin",
+      "label": "Time-of-day cycle (sine)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "hour_cos",
+      "label": "Time-of-day cycle (cosine)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "is_web_channel",
+      "label": "Submitted via web browser",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "same_person_rapid_1hr",
+      "label": "Same person applying rapidly (1 hr)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "comp_amt_max_min_ratio",
+      "label": "Largest-to-smallest loan ratio in cluster",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "amt_vs_comp_min_ratio",
+      "label": "Amount vs. smallest cluster loan",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "device_pin_prefix_count_1hr",
+      "label": "Distant PIN zones on one device (1 hr)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "device_pin_count_1hr",
+      "label": "Distinct PIN codes on one device (1 hr)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "node_edge_type_diversity",
+      "label": "Types of shared IDs on applicant",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "comp_max_node_edge_diversity",
+      "label": "Max shared-ID types on any cluster member",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "eb_branch_15m",
+      "label": "Branch spike surprise (15 min)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "eb_branch_60m",
+      "label": "Branch spike surprise (60 min)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "eb_pin_15m",
+      "label": "PIN code spike surprise (15 min)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "eb_pin_60m",
+      "label": "PIN code spike surprise (60 min)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "same_amt_branch_6h_count",
+      "label": "Same amount at bank branch (6 hrs)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "same_amt_pin_share_1h",
+      "label": "Share of PIN volume with same amount (1 hr)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "eb_same_amt_pin_1h",
+      "label": "Same-amount spike surprise in PIN (1 hr)",
+      "stage": "Pass 1 (Causal X1)"
+    },
+    {
+      "raw": "p1",
+      "label": "Pass-1 initial fraud score",
+      "stage": "Pass 2 (Propagation)"
+    },
+    {
+      "raw": "max_1hop_p1",
+      "label": "Highest Pass-1 score among direct links",
+      "stage": "Pass 2 (Propagation)"
+    },
+    {
+      "raw": "mean_1hop_p1",
+      "label": "Average Pass-1 score among direct links",
+      "stage": "Pass 2 (Propagation)"
+    },
+    {
+      "raw": "sum_1hop_p1",
+      "label": "Total Pass-1 score of direct links",
+      "stage": "Pass 2 (Propagation)"
+    },
+    {
+      "raw": "max_2hop_p1",
+      "label": "Highest Pass-1 score 2 hops away",
+      "stage": "Pass 2 (Propagation)"
+    },
+    {
+      "raw": "mean_2hop_p1",
+      "label": "Average Pass-1 score 2 hops away",
+      "stage": "Pass 2 (Propagation)"
+    }
+  ]
+}

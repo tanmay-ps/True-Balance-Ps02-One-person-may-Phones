@@ -1,0 +1,388 @@
+@import "tailwindcss";
+
+:root {
+  --chassis-hi: #e2ded6;
+  --chassis-mid: #d3cec4;
+  --chassis-lo: #beb8ac;
+  --chassis-edge: #9d9689;
+  --chassis-ink: #1e232a;
+  --chassis-muted: #565d67;
+
+  --paper-hi: #faf6ed;
+  --paper-lo: #efe8d8;
+  --paper-border: #cfc4ad;
+  --paper-ink: #1f2226;
+
+  --oled-hi: #151a22;
+  --oled-lo: #0b0e13;
+  --oled-border: #2a323e;
+  --oled-ink: #ecf2f9;
+  --oled-muted: #93a1b5;
+
+  --led-emerald: #10b981;
+  --led-amber: #f59e0b;
+  --led-crimson: #ef4444;
+  --led-cyan: #38bdf8;
+  --led-violet: #a78bfa;
+  --device-orange: #f97316;
+  --brass-hi: #dfbe78;
+  --brass-lo: #9b7736;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  color: var(--chassis-ink);
+  font-family: var(--font-ibm-plex-sans), "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 1300px 700px at 14% -8%, rgba(255, 252, 244, 0.72), transparent 62%),
+    radial-gradient(ellipse 900px 600px at 92% 105%, rgba(65, 70, 80, 0.22), transparent 55%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      rgba(0, 0, 0, 0.025) 1px,
+      rgba(0, 0, 0, 0.025) 3px
+    ),
+    linear-gradient(165deg, #c9c3b8 0%, #b7b1a5 48%, #a69f92 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-tech {
+  font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Main anodized aluminum instrument deck */
+.chassis-deck {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.07) 0px,
+      rgba(255, 255, 255, 0.07) 1px,
+      rgba(0, 0, 0, 0.018) 1px,
+      rgba(0, 0, 0, 0.018) 2px
+    ),
+    linear-gradient(175deg, #e5e1d8 0%, #d7d2c8 45%, #cbc5b9 100%);
+  border: 1px solid #aba496;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 3px rgba(60, 56, 48, 0.16),
+    0 2px 4px rgba(24, 26, 30, 0.14),
+    0 12px 28px -8px rgba(24, 26, 30, 0.24),
+    0 28px 56px -18px rgba(24, 26, 30, 0.28);
+}
+
+/* Subtle sub-panel raised module (restrained shadows for calmer visual hierarchy) */
+.chassis-module {
+  background: linear-gradient(180deg, #ece8e0 0%, #e1dcd2 100%);
+  border: 1px solid rgba(154, 146, 132, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 3px rgba(24, 26, 30, 0.08),
+    0 6px 16px -6px rgba(24, 26, 30, 0.12);
+}
+
+/* Recessed aluminum channel / tray */
+.chassis-well {
+  background: linear-gradient(180deg, #c8c2b6 0%, #d3cdc2 100%);
+  border: 1px solid rgba(138, 130, 117, 0.65);
+  box-shadow:
+    inset 0 2px 4px rgba(34, 34, 32, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* Warm matte paper dossier card */
+.dossier-card {
+  position: relative;
+  color: var(--paper-ink);
+  background:
+    radial-gradient(ellipse 600px 260px at 8% 0%, rgba(255, 255, 255, 0.72), transparent 65%),
+    linear-gradient(178deg, var(--paper-hi) 0%, #f2ecde 100%);
+  border: 1px solid rgba(190, 178, 152, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 1px 2px rgba(36, 30, 20, 0.08),
+    0 8px 18px -8px rgba(36, 30, 20, 0.12);
+}
+
+/* Recessed dark-glass OLED / CRT screen */
+.oled-screen {
+  position: relative;
+  color: var(--oled-ink);
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(56, 189, 248, 0.07), transparent 65%),
+    linear-gradient(180deg, #161c26 0%, #0d1117 55%, #0a0d12 100%);
+  border: 1px solid #2b323d;
+  box-shadow:
+    inset 0 3px 10px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.045),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.78),
+    0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.oled-glass-sheen {
+  pointer-events: none;
+  background: linear-gradient(
+    142deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(255, 255, 255, 0.015) 28%,
+    transparent 29%
+  );
+}
+
+/* Etched micro-label on aluminum */
+.etched-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #4f5660;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.oled-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #8b9bb0;
+}
+
+/* Physical push-button */
+.tactile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 90ms ease, box-shadow 90ms ease, background 120ms ease, color 120ms ease;
+  background: linear-gradient(180deg, #faf7f0 0%, #e5dfd3 55%, #d6cfc0 100%);
+  color: #20252b;
+  border: 1px solid #9e9688;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+    0 2px 0 #8a8274,
+    0 4px 8px -2px rgba(24, 26, 30, 0.24);
+}
+
+.tactile-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #ece7dc 55%, #ded8ca 100%);
+}
+
+.tactile-btn:active:not(:disabled),
+.tactile-btn[data-active="true"] {
+  transform: translateY(2px);
+  background: linear-gradient(180deg, #d7d1c4 0%, #e2ddd2 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(32, 30, 26, 0.26),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 0 0 #8a8274,
+    0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+.tactile-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.tactile-btn-primary {
+  background: linear-gradient(180deg, #354152 0%, #242d3a 60%, #1a212b 100%);
+  color: #f4f7fb;
+  border-color: #131820;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 2px 0 #0e1218,
+    0 5px 12px -2px rgba(15, 19, 26, 0.42);
+}
+
+.tactile-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #3f4e63 0%, #2b3646 60%, #1f2733 100%);
+}
+
+.tactile-btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  background: linear-gradient(180deg, #1b222c 0%, #26303e 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.tactile-btn-amber {
+  background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+  color: #fffaf0;
+  border-color: #7c3504;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.42),
+    0 2px 0 #6b2d04,
+    0 5px 12px -3px rgba(124, 53, 4, 0.45);
+}
+
+.tactile-btn-amber:hover:not(:disabled) {
+  background: linear-gradient(180deg, #e58312 0%, #c05a0c 100%);
+}
+
+.tactile-btn-amber:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 4px rgba(80, 30, 0, 0.45),
+    0 0 0 #6b2d04;
+}
+
+.tactile-btn-emerald {
+  background: linear-gradient(180deg, #14966a 0%, #0d7452 100%);
+  color: #f0fdf8;
+  border-color: #09523a;
+  box-shadow:
+    inset 0 1px 0 rgba(200, 255, 232, 0.36),
+    0 2px 0 #073f2c,
+    0 5px 12px -3px rgba(9, 82, 58, 0.45);
+}
+
+.tactile-btn-emerald:hover:not(:disabled) {
+  background: linear-gradient(180deg, #17aa78 0%, #0f855e 100%);
+}
+
+/* Manila/metal-rimmed folder tab */
+.folder-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.08rem;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, color 120ms ease;
+  border: 1px solid #9e9687;
+  border-bottom: none;
+  background: linear-gradient(180deg, #ccc5b6 0%, #bdb6a7 100%);
+  color: #464c54;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -3px 6px rgba(32, 30, 25, 0.14);
+}
+
+.folder-tab:hover:not([data-active="true"]) {
+  background: linear-gradient(180deg, #d7d0c2 0%, #c8c1b2 100%);
+  color: #20252b;
+  transform: translateY(-1px);
+}
+
+.folder-tab[data-active="true"] {
+  z-index: 10;
+  margin-bottom: -1px;
+  padding-bottom: 0.72rem;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 1px,
+      rgba(0, 0, 0, 0.015) 1px,
+      rgba(0, 0, 0, 0.015) 2px
+    ),
+    linear-gradient(180deg, #eeebe4 0%, #e5e1d8 100%);
+  color: #161a1f;
+  border-color: #9e9687;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.96),
+    -2px -2px 8px -2px rgba(24, 26, 30, 0.12),
+    2px -2px 8px -2px rgba(24, 26, 30, 0.12);
+}
+
+/* Finely stitched divider for dossier cards */
+.stitched-divider {
+  border-top: 1px dashed rgba(118, 102, 74, 0.36);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Embossed ring queue card */
+.queue-item {
+  transition: transform 100ms ease, box-shadow 120ms ease, border-color 120ms ease, background 120ms ease;
+  background: linear-gradient(180deg, #f6f2e9 0%, #eae4d6 100%);
+  border: 1px solid #c5bcae;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 2px rgba(32, 28, 22, 0.1),
+    0 2px 4px -1px rgba(32, 28, 22, 0.12);
+}
+
+.queue-item:hover:not([data-selected="true"]) {
+  background: linear-gradient(180deg, #fcfaf4 0%, #f0eadc 100%);
+  border-color: #b0a595;
+}
+
+.queue-item[data-selected="true"] {
+  background: linear-gradient(180deg, #1d242f 0%, #141921 100%);
+  color: #f4f7fb;
+  border-color: #0b0e13;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(245, 158, 11, 0.45),
+    0 4px 12px -2px rgba(14, 17, 22, 0.42);
+}
+
+/* Custom sleek scrollbars for recessed panels */
+.console-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.console-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+}
+.console-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b5aea1 0%, #8f887b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+}
+.oled-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+.oled-scroll::-webkit-scrollbar-thumb {
+  background: #333e4e;
+  border-color: #445266;
+}
+
+@keyframes led-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+.led-pulse {
+  animation: led-pulse 2.2s ease-in-out infinite;
+}
+
+/* Subtle scanline texture inside OLED panels */
+.oled-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Focus rings for accessibility */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
+}
